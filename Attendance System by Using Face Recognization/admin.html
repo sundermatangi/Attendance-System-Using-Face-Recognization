@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FRAS</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>FRAS</h2>
+                <p>Admin Panel</p>
+            </div>
+            
+            <nav class="menu">
+                <a href="#dashboard" class="menu-item active" onclick="showTab('dashboard')">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#users" class="menu-item" onclick="showTab('users')">
+                    <span class="icon">👥</span> Registered Users
+                </a>
+                <a href="#faces" class="menu-item" onclick="showTab('faces')">
+                    <span class="icon">✓</span> Marked Attendance
+                </a>
+                <!-- Reports and Settings removed per request -->
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button onclick="logout()" class="btn-logout">Logout</button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <h1>Face Recognition Attendance System - Admin Dashboard</h1>
+                <div class="admin-info">
+                    <span>Admin User</span>
+                    <span id="currentTime">--:--:--</span>
+                </div>
+            </header>
+            
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-content active">
+                <h2>Dashboard Overview</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <h3>Total Users</h3>
+                            <p id="totalUsers" class="stat-value">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🔐</div>
+                        <div class="stat-info">
+                            <h3>Face Registered</h3>
+                            <p id="totalFaces" class="stat-value">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">✓</div>
+                        <div class="stat-info">
+                            <h3>Present Today</h3>
+                            <p id="todayCheckins" class="stat-value">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <h3>Total Attendance</h3>
+                            <p id="totalAttendance" class="stat-value">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-section">
+                    <h3>System Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Database:</label>
+                            <span>SQLite (fras.db)</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Connection:</label>
+                            <span>JDBC</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Status:</label>
+                            <span class="status-active">● Active</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Last Sync:</label>
+                            <span id="lastSync">Just now</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Users Tab -->
+            <section id="users" class="tab-content">
+                <h2>Registered Users</h2>
+                
+                <div class="control-bar">
+                    <input type="search" id="userSearch" placeholder="Search registered users..." onkeyup="searchUsers()">
+                    <button class="btn-primary" onclick="exportUsers()">Export</button>
+                </div>
+                
+                <div class="table-container">
+                    <table id="usersTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Full Name</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Face Registered</th>
+                                <th>Registration Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr><td colspan="7" class="text-center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Attendance Tab -->
+            <section id="faces" class="tab-content">
+                <h2>Marked Attendance Records</h2>
+                
+                <div class="control-bar">
+                    <input type="search" id="faceSearch" placeholder="Search by user or date..." onkeyup="searchAttendance()">
+                    <select id="dateFilter" onchange="filterByDate()" class="filter-select">
+                        <option value="">All Dates</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                </div>
+                
+                <div class="table-container">
+                    <table id="attendanceTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Username</th>
+                                <th>Check-in Time</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Confidence</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody">
+                            <tr><td colspan="7" class="text-center">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Reports and Settings removed per admin request -->
+        </main>
+    </div>
+    
+    <script src="js/admin.js"></script>
+    <script>
+        // Check admin session on page load
+        window.addEventListener('load', function() {
+            const adminLoggedIn = sessionStorage.getItem('adminLoggedIn');
+            if (!adminLoggedIn) {
+                // Redirect to admin login if not logged in
+                window.location.href = 'admin-login.html';
+            }
+        });
+    </script>
+</body>
+</html>

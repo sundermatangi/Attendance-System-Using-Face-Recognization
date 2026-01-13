@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - FRAS</title>
+    <link rel="stylesheet" href="css/attendance.css">
+</head>
+<body>
+    <div class="container">
+        <div class="attendance-box">
+            <!-- Header -->
+            <div class="header">
+                <h1>✓ Setup Complete!</h1>
+                <p class="subtitle">Your account has been successfully created</p>
+            </div>
+
+            <!-- Success Message -->
+            <div class="success-banner">
+                <div class="icon">✓</div>
+                <h2>Welcome to FRAS!</h2>
+                <p>Face Recognition Attendance System</p>
+            </div>
+
+            <!-- User Summary -->
+            <div class="user-summary">
+                <div class="summary-item">
+                    <label>Username:</label>
+                    <span id="displayUsername">-</span>
+                </div>
+                <div class="summary-item">
+                    <label>Full Name:</label>
+                    <span id="displayFullName">-</span>
+                </div>
+                <div class="summary-item">
+                    <label>Email:</label>
+                    <span id="displayEmail">-</span>
+                </div>
+                <div class="summary-item">
+                    <label>Face Registered:</label>
+                    <span id="faceStatus" class="status-badge">-</span>
+                </div>
+                <div class="summary-item">
+                    <label>User ID:</label>
+                    <span id="displayUserId">-</span>
+                </div>
+            </div>
+
+            <!-- Features Overview -->
+            <div class="features">
+                <h3>System Features</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📋</div>
+                        <h4>Module 1: Registration</h4>
+                        <p>User registration with secure credentials</p>
+                        <span class="badge completed">✓ Completed</span>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📸</div>
+                        <h4>Module 2: Face Detection</h4>
+                        <p>Capture and register facial data</p>
+                        <span class="badge" id="module2Badge">In Progress</span>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📅</div>
+                        <h4>Module 3: Attendance</h4>
+                        <p>Mark attendance using face recognition</p>
+                        <span class="badge completed">✓ Completed</span>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h4>Module 4: Dashboard</h4>
+                        <p>View reports and statistics</p>
+                        <span class="badge completed">✓ Completed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="actions">
+                <button onclick="startAttendance()" class="btn btn-primary">
+                    <span class="icon">👤</span> Mark Attendance
+                </button>
+                <!-- Edit Profile removed per request -->
+                <button onclick="logout()" class="btn btn-outline">
+                    <span class="icon">🚪</span> Logout
+                </button>
+            </div>
+
+            <!-- Information Box -->
+            <div class="info-box">
+                <h4>Next Steps:</h4>
+                <ul>
+                    <li>✓ Your account is now active</li>
+                    <li id="faceStep">📸 Face data has been registered for faster recognition</li>
+                    <li>📅 You can now mark your daily attendance</li>
+                    <li>📊 View your attendance reports anytime</li>
+                    <!-- Profile editing removed per request -->
+                </ul>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <p>Thank you for using Face Recognition Attendance System</p>
+                <small>© 2025 FRAS. All rights reserved.</small>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/attendance.js"></script>
+</body>
+</html>

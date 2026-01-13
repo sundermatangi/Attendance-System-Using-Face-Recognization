@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Detection - FRAS</title>
+    <link rel="stylesheet" href="css/face_detection.css">
+</head>
+<body>
+    <div class="container">
+        <div class="face-detection-box">
+            <!-- Header -->
+            <div class="header">
+                <h1>Face Detection & Registration</h1>
+                <p class="subtitle">Capture your face for facial recognition</p>
+            </div>
+
+            <!-- User Information -->
+            <div class="user-info">
+                <p>Welcome, <span id="userFullName">User</span>!</p>
+                <small>User ID: <span id="userId">-</span></small>
+            </div>
+
+            <!-- Webcam Section -->
+            <div class="webcam-section">
+                <div class="camera-container">
+                    <!-- Video stream from webcam -->
+                    <video id="webcam" autoplay playsinline></video>
+                    
+                    <!-- Canvas for capturing frame -->
+                    <canvas id="canvas" style="display:none;"></canvas>
+                    
+                    <!-- Captured image preview -->
+                    <img id="capturedImage" class="captured-image hidden" alt="Captured face">
+                    
+                    <!-- Loading indicator -->
+                    <div class="loading hidden" id="loadingIndicator">
+                        <div class="spinner"></div>
+                        <p>Processing...</p>
+                    </div>
+                    
+                    <!-- Camera status -->
+                    <div class="camera-status" id="cameraStatus">
+                        <p>Initializing camera...</p>
+                    </div>
+                </div>
+
+                <!-- Instructions -->
+                <div class="instructions">
+                    <h3>Instructions:</h3>
+                    <ul>
+                        <li>Position your face clearly in the center of the frame</li>
+                        <li>Ensure adequate lighting for better detection</li>
+                        <li>Face should be clearly visible and frontal</li>
+                        <li>Click "Capture" to take a photo</li>
+                        <li>The system will process and save your facial data</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button id="captureBtn" class="btn btn-primary" onclick="captureFrame()">
+                    <span class="icon">📷</span> Capture
+                </button>
+                
+                <button id="retakeBtn" class="btn btn-secondary hidden" onclick="retakePhoto()">
+                    <span class="icon">🔄</span> Retake
+                </button>
+                
+                <button id="submitBtn" class="btn btn-success hidden" onclick="submitFaceData()">
+                    <span class="icon">✓</span> Confirm & Continue
+                </button>
+                
+                <button id="skipBtn" class="btn btn-warning" onclick="skipFaceDetection()">
+                    <span class="icon">⏭️</span> Skip for Now
+                </button>
+            </div>
+
+            <!-- Status Messages -->
+            <div id="statusMessage" class="status-message hidden"></div>
+            <div id="errorMessage" class="error-message hidden"></div>
+
+            <!-- Quality Indicators -->
+            <div class="quality-section hidden" id="qualitySection">
+                <h4>Face Detection Quality:</h4>
+                <div class="quality-bars">
+                    <div class="quality-item">
+                        <label>Face Detected</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="faceDetectedBar"></div>
+                        </div>
+                    </div>
+                    <div class="quality-item">
+                        <label>Brightness</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="brightnessBar"></div>
+                        </div>
+                    </div>
+                    <div class="quality-item">
+                        <label>Face Size</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="faceSizeBar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button onclick="goBackToLogin()" class="btn btn-outline">← Back to Login</button>
+                <button onclick="viewGuide()" class="btn btn-outline">? Help & Guide</button>
+            </div>
+        </div>
+
+        <!-- Help Modal -->
+        <div id="helpModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Face Detection Guide</h2>
+                    <button class="close-btn" onclick="closeModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <h3>What is Face Detection?</h3>
+                    <p>Face detection is the first step in facial recognition. The system captures and analyzes your facial features for attendance marking.</p>
+                    
+                    <h3>Why is good lighting important?</h3>
+                    <p>Good lighting helps the system accurately detect facial features and create a better profile for recognition.</p>
+                    
+                    <h3>Tips for best results:</h3>
+                    <ul>
+                        <li>Face the camera directly</li>
+                        <li>Avoid shadows on your face</li>
+                        <li>Remove sunglasses or hats</li>
+                        <li>Position your face centered in the frame</li>
+                        <li>Keep a neutral expression</li>
+                    </ul>
+                    
+                    <h3>Can I skip face detection?</h3>
+                    <p>Yes, you can skip for now and add your face data later.</p>
+                </div>
+                <div class="modal-footer">
+                    <button onclick="closeModal()" class="btn btn-primary">Got it!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/face_detection.js"></script>
+</body>
+</html>

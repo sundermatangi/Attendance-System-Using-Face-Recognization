@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition Attendance System - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-box">
+            <div class="logo">
+                <h1>FRAS</h1>
+                <p>Face Recognition Attendance System</p>
+            </div>
+
+            <!-- Login Form for Existing Users -->
+            <div class="form-container" id="loginForm">
+                <h2>Welcome Back</h2>
+                <p class="subtitle">Login to your account</p>
+                
+                <form id="loginFormElement" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input 
+                            type="text" 
+                            id="loginUsername" 
+                            name="username" 
+                            placeholder="Enter your username"
+                            required
+                        >
+                        <span class="error-message" id="loginUsernameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input 
+                            type="password" 
+                            id="loginPassword" 
+                            name="password" 
+                            placeholder="Enter your password"
+                            required
+                        >
+                        <span class="error-message" id="loginPasswordError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <!-- 'Remember me' removed per request -->
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+
+                <div class="divider">OR</div>
+
+                <div class="register-link">
+                    <p>Don't have an account? <a href="#" onclick="toggleForms(event)">Register here</a></p>
+                </div>
+
+                <!-- 'Forgot password' removed per request -->
+            </div>
+
+            <!-- Registration Form for New Users -->
+            <div class="form-container hidden" id="registerForm">
+                <h2>Create Account</h2>
+                <p class="subtitle">Register for the attendance system</p>
+                
+                <form id="registerFormElement" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName" 
+                            placeholder="Enter your full name"
+                            required
+                        >
+                        <span class="error-message" id="fullNameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="Enter your email"
+                            required
+                        >
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerUsername">Username</label>
+                        <input 
+                            type="text" 
+                            id="registerUsername" 
+                            name="username" 
+                            placeholder="Username (letters only)"
+                            required
+                        >
+                        <span class="help-text">Username should contain only letters (A-Z, a-z)</span>
+                        <span class="error-message" id="registerUsernameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input 
+                            type="password" 
+                            id="registerPassword" 
+                            name="password" 
+                            placeholder="Password (digits only)"
+                            required
+                        >
+                        <span class="help-text">Password should contain only numbers (0-9)</span>
+                        <span class="error-message" id="registerPasswordError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword" 
+                            placeholder="Confirm your password"
+                            required
+                        >
+                        <span class="error-message" id="confirmPasswordError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox">
+                            <input type="checkbox" name="agreeTerms" required> 
+                            I agree to the Terms and Conditions
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Register</button>
+                </form>
+
+                <div class="divider">OR</div>
+
+                <div class="login-link">
+                    <p>Already have an account? <a href="#" onclick="toggleForms(event)">Login here</a></p>
+                </div>
+            </div>
+
+            <!-- Admin Link -->
+            <div class="admin-link" style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+                <p style="font-size: 12px; color: #999; margin-bottom: 10px;">Administrative Access</p>
+                <a href="admin-login.html" style="color: #667eea; text-decoration: none; font-weight: 600; font-size: 14px;">🔐 Admin Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
